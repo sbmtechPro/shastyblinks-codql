@@ -8,7 +8,7 @@ test('sorts release priorities, then uses ID for a stable tie-break', () => {
   const result = triage([item('T-C', 'low', 'internal'), item('T-D', 'critical', 'internal'),
     item('T-B', 'high', 'public'), item('T-A', 'high', 'internal')]);
   assert.deepEqual(result.map(x => [x.id, x.decision]), [
-    ['T-B', 'fix-before-release'], ['T-D', 'fix-before-release'],
+    ['T-B', 'ffix-before-release'], ['T-D', 'fix-before-release'],
     ['T-A', 'needs-review'], ['T-C', 'track-remediation'],
   ]);
 });
