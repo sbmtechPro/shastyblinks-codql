@@ -36,5 +36,19 @@ test('does not mutate input or propagate fields outside the schema', () => {
   assert.equal(input[0].privateNote, 'example');
   assert.equal('privateNote' in triage(input)[0], false);
 });
+import sqlite3
 
+def search_user(username):
+    connection = sqlite3.connect(":memory:")
+    connection.execute("CREATE TABLE users (username TEXT)")
+    connection.execute("INSERT INTO users VALUES ('demo')")
+
+    # Intentionally vulnerable: CWE-89
+    query = "SELECT * FROM users WHERE username = '" + username + "'"
+    result = connection.execute(query).fetchall()
+
+    connection.close()
+    return result
+
+search_user("demo")
 test('an empty input produces no findings', () => assert.deepEqual(triage([]), []));
